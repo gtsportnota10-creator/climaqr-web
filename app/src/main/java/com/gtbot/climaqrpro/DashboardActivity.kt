@@ -177,7 +177,8 @@ class DashboardActivity : AppCompatActivity() {
 
             // 2. MONTA O LINK PARA O CLIENTE VER NO NAVEGADOR (Padrão para Web)
             // Ajustado para o formato final que sua página web vai receber
-            val linkWeb = "https://climaqr-pro.vercel.app/v/$codigoId"
+            // O segredo é o "/?id=" no final para o seu script.js ler o código
+            val linkWeb = "https://climaqr.vercel.app/?id=$codigoId"
 
             try {
                 // 3. DESENHA O QR CODE COM O LINK WEB (Para qualquer celular ler)

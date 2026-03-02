@@ -150,29 +150,27 @@ class CadastroEquipamentoActivity : AppCompatActivity() {
         val dataProxima = editDataProxima.text.toString().trim()
         val relatorio = editRelatorioGeral.text.toString().trim()
 
-        // Proteção: caso o campo descrição não tenha sido preenchido, enviamos um padrão
         val descricao = if (editDescricaoServico.text.isNullOrEmpty()) "Cadastro Inicial" else editDescricaoServico.text.toString()
 
-        // 1. Definição do QR ID (Lido ou Manual)
         var qrId = intent.getStringExtra("QR_CODE_ID") ?: ""
         if (qrId.isEmpty() && !modoEdicao) {
             val timestamp = System.currentTimeMillis().toString().takeLast(5)
             qrId = "MANUAL-$timestamp"
         }
 
-        // 2. Recuperação da Empresa Logada
+        // --- LOGICA DA PAGINA WEB (Acréscimo necessário) ---
+        val linkWebFinal = "https://climaqr.vercel.app/?id=$qrId"
+        // ---------------------------------------------------
+
         val prefs = getSharedPreferences("ClimaQR_Prefs", Context.MODE_PRIVATE)
         val empresaLogada = prefs.getString("empresa_logada", "") ?: ""
 
-        // 3. Validação de campos obrigatórios (Marca, Modelo e Cliente são essenciais)
         if (cliente.isEmpty() || marca.isEmpty() || modelo.isEmpty() || localizacao.isEmpty()) {
             Toast.makeText(this, "Preencha os campos obrigatórios!", Toast.LENGTH_SHORT).show()
             return
         }
 
-        // 4. Fluxo de Envio
         if (modoEdicao) {
-            // --- MODO EDIÇÃO (UPDATE) ---
             Toast.makeText(this, "Atualizando dados...", Toast.LENGTH_SHORT).show()
 
             SupabaseClient.atualizarEquipamento(
@@ -186,15 +184,13 @@ class CadastroEquipamentoActivity : AppCompatActivity() {
                 runOnUiThread {
                     if (sucesso) {
                         Toast.makeText(this, "Dados atualizados!", Toast.LENGTH_LONG).show()
-                        finish() // Fecha e volta
+                        finish()
                     } else {
                         Toast.makeText(this, "Erro ao atualizar no Supabase.", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
         } else {
-            // --- MODO NOVO CADASTRO (INSERT) ---
-            // Exibimos o Toast antes para o usuário saber que o app está trabalhando
             Toast.makeText(this, "Salvando no banco...", Toast.LENGTH_SHORT).show()
 
             SupabaseClient.salvarEquipamento(
@@ -212,13 +208,38 @@ class CadastroEquipamentoActivity : AppCompatActivity() {
                 runOnUiThread {
                     if (sucesso) {
                         Toast.makeText(this, "Equipamento salvo com sucesso!", Toast.LENGTH_SHORT).show()
-                        finish() // Agora a tela fecha corretamente sem travar
+                        // Em vez de fechar, mostramos o QR Code com o link oficial para print ou foto
+                        exibirDialogQrCode(qrId, linkWebFinal)
                     } else {
                         Toast.makeText(this, "Erro ao salvar. Verifique sua conexão.", Toast.LENGTH_LONG).show()
                     }
                 }
             }
         }
+    }
+
+    // Adicione esta função logo abaixo da validarEEnviar para usar seu layout XML
+    private fun exibirDialogQrCode(idLimpo: String, urlCompleta: String) {
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        val dialogView = layoutInflater.inflate(R.layout.dialog_qrcode, null)
+        builder.setView(dialogView)
+
+        val txtCodigo = dialogView.findViewById<android.widget.TextView>(R.id.txtCodigoGerado)
+        val imgQr = dialogView.findViewById<android.widget.ImageView>(R.id.imgQrGerado)
+
+        txtCodigo.text = "ID: $idLimpo"
+
+        try {
+            val barcodeEncoder = com.journeyapps.barcodescanner.BarcodeEncoder()
+            val bitmap = barcodeEncoder.encodeBitmap(urlCompleta, com.google.zxing.BarcodeFormat.QR_CODE, 500, 500)
+            imgQr.setImageBitmap(bitmap)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        builder.setPositiveButton("FECHAR E SAIR") { _, _ -> finish() }
+        builder.setCancelable(false)
+        builder.show()
     }
 
 }
