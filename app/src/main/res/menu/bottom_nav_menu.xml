@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@drawable/inicio"
+        android:title="Início" />
+    <item
+        android:id="@+id/nav_clientes"
+        android:icon="@drawable/cliente"
+        android:title="Clientes" />
+    <item
+        android:id="@+id/nav_equipamentos"
+        android:icon="@drawable/equipamento"
+        android:title="Equipamentos" />
+
+    <item
+        android:id="@+id/relatoriosFragment"
+        android:icon="@drawable/relatorio"
+        android:title="Relatórios"
+        android:visible="false" /> ```
+</menu>

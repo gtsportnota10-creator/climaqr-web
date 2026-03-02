@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".DetalhesEquipamentoActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/layoutBotoesFixos"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnAlterarStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginBottom="10dp">
+
+                <View
+                    android:id="@+id/indicadorStatus"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/shape_bolinha_verde"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:id="@+id/txtStatusTexto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Status: EM DIA"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#333333"/>
+            </LinearLayout>
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detalhes do Equipamento"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CLIENTE"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="#757575"/>
+            <TextView
+                android:id="@+id/detalheCliente"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="#000000"
+                android:gravity="center"
+                android:layout_marginBottom="16dp"
+                android:text="Carregando..."/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MARCA / MODELO"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="#757575"/>
+            <TextView
+                android:id="@+id/detalheMarcaModelo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="#000000"
+                android:gravity="center"
+                android:layout_marginBottom="16dp"
+                android:text="---"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LOCALIZAÇÃO"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="#757575"/>
+            <TextView
+                android:id="@+id/detalheLocal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="#000000"
+                android:gravity="center"
+                android:layout_marginBottom="16dp"
+                android:text="---"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginVertical="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PRONTUÁRIO TÉCNICO (FIXO)"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="#757575"/>
+            <TextView
+                android:id="@+id/detalheRelatorioTecnico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:gravity="center"
+                android:layout_marginBottom="16dp"
+                android:text="Sem informações técnicas registradas."/>
+
+            <Button
+                android:id="@+id/btnEditarEquipamento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="EDITAR DADOS DO APARELHO"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#1976D2"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginVertical="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HISTÓRICO DE SERVIÇOS"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:textColor="#1976D2"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtAvisoVazio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nenhum histórico encontrado."
+                android:visibility="gone"
+                android:gravity="center"
+                android:padding="10dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHistoricoManutencoes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/layoutBotoesFixos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="40dp" android:background="#FFFFFF"
+        android:elevation="30dp"
+        android:layout_alignParentBottom="true">
+
+        <Button
+            android:id="@+id/btnNovaManutencao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NOVA MANUTENÇÃO"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            app:cornerRadius="20dp" /> <Button
+        android:id="@+id/btnGerarRelatorio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enviar para WhatsApp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#25D366"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        app:cornerRadius="20dp" /> </LinearLayout>
+
+</RelativeLayout>

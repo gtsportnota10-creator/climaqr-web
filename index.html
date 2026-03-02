@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Equipamento | ClimaQR Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>ClimaQR Pro</h1>
+            <p>Relatório de Manutenção</p>
+        </header>
+
+        <main id="conteudo" class="hidden">
+            <div class="card">
+                <div id="status-bolinha"></div>
+                <h2 id="marca-modelo">Carregando...</h2>
+                <p><strong>Cliente:</strong> <span id="cliente">---</span></p>
+                <p><strong>Localização:</strong> <span id="local">---</span></p>
+                <hr>
+                <p><strong>Última Manutenção:</strong> <span id="data-atual">---</span></p>
+                <p><strong>Próxima Manutenção:</strong> <span id="data-proxima">---</span></p>
+                <div class="relatorio">
+                    <h3>Relatório Geral</h3>
+                    <p id="relatorio-texto">---</p>
+                </div>
+            </div>
+        </main>
+
+        <div id="loading">Buscando informações do equipamento...</div>
+        <div id="erro" class="hidden">Equipamento não encontrado ou QR Code inválido.</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
